@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_root_normal_dialog_with_title"
+    style="@style/NormalDialogRoot.WithTitle">
+    <com.xtc.ui.widget.scalablecontainer.AppScrollView
+        android:orientation="vertical"
+        android:id="@+id/asv_title_and_content"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:layout_above="@+id/tv_extra">
+        <RelativeLayout
+            android:orientation="vertical"
+            android:paddingTop="2dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+            <com.xtc.ui.widget.textview.FixedSizeTextView
+                android:id="@+id/tv_title_normal_dialog_with_title"
+                style="@style/NormalDialogTitleWithTitle"/>
+            <com.xtc.ui.widget.textview.FixedSizeTextView
+                android:id="@+id/tv_content_normal_dialog_with_title"
+                android:layout_below="@+id/tv_title_normal_dialog_with_title"
+                style="@style/NormalDialogContentWithTitle"/>
+        </RelativeLayout>
+    </com.xtc.ui.widget.scalablecontainer.AppScrollView>
+    <com.xtc.ui.widget.textview.RightIconTextView
+        android:id="@+id/tv_extra"
+        android:paddingTop="@dimen/dp_9"
+        android:paddingBottom="@dimen/dp_9"
+        android:visibility="gone"
+        android:layout_above="@+id/btn_bottom_with_title"
+        style="@style/NormalDialogTitleWithTitle"/>
+    <com.xtc.ui.widget.button.LongHollowButton
+        android:id="@+id/btn_bottom_with_title"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        style="@style/LongButton.Hollow"/>
+</RelativeLayout>

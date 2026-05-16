@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DoubleFlatButton" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/double_flat_btn_height</item>
+        <item name="android:layout_marginLeft">@dimen/double_flat_btn_margin_edge</item>
+        <item name="android:layout_marginRight">@dimen/double_flat_btn_margin_edge</item>
+        <item name="android:layout_centerHorizontal">true</item>
+    </style>
+    <style name="DoubleFlatButton_Btn" parent="">
+        <item name="android:clickable">true</item>
+        <item name="android:layout_width">@dimen/dp_0</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+    <style name="LongButton" parent="">
+        <item name="android:layout_width">@dimen/long_btn_width</item>
+        <item name="android:layout_height">@dimen/long_btn_height</item>
+    </style>
+    <style name="LongButton.Hollow" parent="@style/LongButton">
+        <item name="android:layout_marginLeft">@dimen/long_btn_margin_edge</item>
+        <item name="android:layout_marginRight">@dimen/long_btn_margin_edge</item>
+    </style>
+    <style name="NormalDialogRoot" parent="">
+        <item name="android:background">@drawable/bg_gauss</item>
+        <item name="android:paddingBottom">@dimen/normal_dialog_outer_margin_bottom</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingStart">@dimen/normal_dialog_outer_margin_horizontal</item>
+        <item name="android:paddingEnd">@dimen/normal_dialog_outer_margin_horizontal</item>
+    </style>
+    <style name="NormalDialogRoot.WithTitle" parent="@style/NormalDialogRoot">
+        <item name="android:paddingBottom">@dimen/normal_dialog_outer_margin_bottom_with_title</item>
+    </style>
+    <style name="NormalDialogTitle" parent="">
+        <item name="android:textSize">@dimen/normal_title_text_size</item>
+        <item name="android:textColor">@color/color_ffffff</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/normal_dialog_title_margin_top</item>
+        <item name="android:lineSpacingExtra">@dimen/normal_dialog_title_inner_margin</item>
+        <item name="android:layout_marginStart">@dimen/normal_dialog_inner_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/normal_dialog_inner_margin_horizontal</item>
+    </style>
+    <style name="NormalDialogTitleWithTitle" parent="">
+        <item name="android:textSize">@dimen/normal_title_text_size_with_title</item>
+        <item name="android:textColor">@color/color_ffffff</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/normal_dialog_title_margin_top</item>
+        <item name="android:lineSpacingExtra">@dimen/normal_dialog_title_inner_margin_with_title</item>
+        <item name="android:layout_marginStart">@dimen/normal_dialog_inner_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/normal_dialog_inner_margin_horizontal</item>
+    </style>
+    <style name="NormalDialogContentWithTitle" parent="">
+        <item name="android:textSize">@dimen/normal_content_text_size_with_title</item>
+        <item name="android:textColor">@color/color_ffffff</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/normal_dialog_title_margin_top_with_title</item>
+        <item name="android:lineSpacingExtra">@dimen/normal_dialog_title_inner_margin</item>
+        <item name="android:layout_marginStart">@dimen/normal_dialog_inner_margin_horizontal</item>
+        <item name="android:layout_marginEnd">@dimen/normal_dialog_inner_margin_horizontal</item>
+    </style>
+    <style name="RightIconTextView" parent="">
+        <item name="android:textSize">@dimen/sp_12</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:padding">@dimen/dp_4</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="dialog_default_style" parent="">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+    <style name="dialog_default_style_forbidSwipe" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_root_normal_dialog"
+    style="@style/NormalDialogRoot">
+    <com.xtc.ui.widget.scalablecontainer.AppScrollView
+        android:orientation="vertical"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:layout_above="@+id/btn_bottom">
+        <LinearLayout
+            android:orientation="vertical"
+            android:paddingTop="2dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+            <com.xtc.ui.widget.textview.FixedSizeTextView
+                android:id="@+id/tv_title_normal_dialog"
+                style="@style/NormalDialogTitle"/>
+        </LinearLayout>
+    </com.xtc.ui.widget.scalablecontainer.AppScrollView>
+    <com.xtc.ui.widget.button.LongSolidButton
+        android:id="@+id/btn_bottom"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        style="@style/LongButton"/>
+</RelativeLayout>

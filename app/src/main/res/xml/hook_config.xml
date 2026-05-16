@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="SystemServer Hooks">
+        <SwitchPreference
+            android:key="hook_root_detection"
+            android:title="Root检测"
+            android:summary="禁用 isDRed / xsesCR / checkRootMethod2"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_boot_reboot"
+            android:title="Bootloader重启"
+            android:summary="拦截 phase 550 重启"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_cloud_control"
+            android:title="云控指令"
+            android:summary="拦截 processServerPush"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_remote_uninstall"
+            android:title="远程卸载"
+            android:summary="拦截 SystemExceptionManager uninstall"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_se_exception"
+            android:title="分区校验上报"
+            android:summary="拦截 logSeException"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_anti_addiction_sys"
+            android:title="防沉迷(SystemServer)"
+            android:summary="拦截 notifyAppState / sendDataToApp"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_app_disable"
+            android:title="应用禁用"
+            android:summary="拦截 doDisableApp / disableApp"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_network_block"
+            android:title="断网控制"
+            android:summary="拦截 doDenyNetworkAccessApp / denyNetworkAccessAddress"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_module_switch"
+            android:title="ModuleSwitch覆盖"
+            android:summary="强制关闭所有云控开关"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_behavior_upload"
+            android:title="行为数据上报"
+            android:summary="拦截 XtcBehavior.sendData"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Launcher Hooks">
+        <SwitchPreference
+            android:key="hook_class_mode"
+            android:title="上课禁用"
+            android:summary="禁用 ClassMode 模式"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_sleep_mode"
+            android:title="睡眠禁用"
+            android:summary="禁用 SleepMode 模式"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_official_disable"
+            android:title="官方禁用"
+            android:summary="禁用 OfficialDisable 模式"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_launcher_app_disable"
+            android:title="云控应用下架"
+            android:summary="拦截 RestrictAppsService.isRestricted"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_force_update"
+            android:title="强制版本上报"
+            android:summary="拦截 AppVersionServeImpl.forceUpdate"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_launcher_behavior"
+            android:title="Launcher大数据上报"
+            android:summary="拦截 BehaviorUtil"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_log_collect"
+            android:title="日志采集"
+            android:summary="拦截 LogCollectServiceImpl"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="hook_launcher_anti"
+            android:title="Launcher端防沉迷"
+            android:summary="拦截 AntiAddictionManager"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.xtc.ui.widget.permission.cta.CtaPermissionView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/view_cta"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_root_normal_dialog"
+    style="@style/NormalDialogRoot">
+    <ScrollView
+        android:id="@+id/sv_root"
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginTop="3dp">
+        <EditText
+            android:textSize="15dp"
+            android:id="@+id/et_editable_content_normal_dialog"
+            android:background="@null"
+            android:cursorVisible="false"
+            android:imeOptions="actionDone"
+            style="@style/NormalDialogTitle"/>
+    </ScrollView>
+    <com.xtc.ui.widget.textview.FixedSizeTextView
+        android:textSize="13sp"
+        android:textColor="#1ba3fc"
+        android:id="@+id/tv_editable_hint_normal_dialog"
+        android:background="@null"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="编辑"
+        android:drawableLeft="@drawable/ic_edit"
+        android:drawablePadding="9dp"
+        android:layout_below="@+id/sv_root"
+        android:layout_centerHorizontal="true"/>
+    <com.xtc.ui.widget.button.DoubleFlatButton
+        android:id="@+id/btn_bottom"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        style="@style/DoubleFlatButton"/>
+    <View
+        android:id="@+id/cover_space"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btn_bottom"
+        android:layout_below="@+id/sv_root"/>
+</RelativeLayout>
