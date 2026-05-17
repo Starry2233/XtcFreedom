@@ -3,47 +3,48 @@ package com.xtc.freedom
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
 import com.xtc.freedom.pref.HookConfig
-
-private val WeChatGreen = androidx.compose.ui.graphics.Color(0xFF07C160)
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.DropdownItem
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.preference.OverlaySpinnerPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.darkColorScheme
+import top.yukonga.miuix.kmp.theme.lightColorScheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         HookConfig.init(this)
         setContent {
-            MaterialTheme(
-                colorScheme = if (isSystemInDarkTheme()) darkColorScheme(
-                    primary = WeChatGreen,
-                    surface = androidx.compose.ui.graphics.Color(0xFF1E1E1E),
-                    surfaceVariant = androidx.compose.ui.graphics.Color(0xFF2C2C2C),
-                    onSurface = androidx.compose.ui.graphics.Color(0xFFE0E0E0),
-                    onSurfaceVariant = androidx.compose.ui.graphics.Color(0xFFAAAAAA),
-                    background = androidx.compose.ui.graphics.Color(0xFF121212),
-                ) else lightColorScheme(
-                    primary = WeChatGreen,
-                    surface = androidx.compose.ui.graphics.Color.White,
-                    surfaceVariant = androidx.compose.ui.graphics.Color(0xFFF5F5F5),
-                    onSurface = androidx.compose.ui.graphics.Color(0xFF1C1C1E),
-                    onSurfaceVariant = androidx.compose.ui.graphics.Color(0xFF8E8E93),
-                    background = androidx.compose.ui.graphics.Color(0xFFF2F2F7),
-                )
+            val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+            val density = LocalDensity.current
+            val scale = 0.775f
+            val dispatcherOwner = rememberNavigationEventDispatcherOwner()
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density * scale, density.fontScale * scale),
+                LocalNavigationEventDispatcherOwner provides dispatcherOwner
             ) {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    SettingsScreen()
+                MiuixTheme(colors = colors) {
+                    Scaffold {
+                        SettingsScreen()
+                    }
                 }
             }
         }
@@ -51,92 +52,68 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun isSystemInDarkTheme(): Boolean = androidx.compose.foundation.isSystemInDarkTheme()
-
-@Composable
 fun SettingsScreen() {
-    val hooks = remember { mutableStateMapOf<String, Boolean>().apply {
-        HookConfig.ALL_KEYS.forEach { (k, _) -> put(k, HookConfig.isHookEnabledUI(k)) }
-    }}
+    val hooks = remember {
+        mutableStateMapOf<String, Boolean>().apply {
+            HookConfig.ALL_KEYS.forEach { (k, _) -> put(k, HookConfig.isHookEnabledUI(k)) }
+        }
+    }
+
+    val ramPolicy = remember { mutableIntStateOf(HookConfig.getRamPolicy()) }
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)
-    ) {
-        BlockquoteBanner("我自飘零久，何时脱桎梏。")
-
-        Spacer(Modifier.height(12.dp))
-        SectionHeader("SystemServer Hooks")
-        systemServerHooks.forEach { (t, s, k) -> HookCard(t, s, k, hooks) }
-
-        Spacer(Modifier.height(8.dp))
-        SectionHeader("Launcher Hooks")
-        launcherHooks.forEach { (t, s, k) -> HookCard(t, s, k, hooks) }
-
-        Spacer(Modifier.height(24.dp))
-    }
-}
-
-@Composable
-fun BlockquoteBanner(text: String) {
-    Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(12.dp)
+            .verticalScroll(rememberScrollState())
     ) {
-        Box(
+        SmallTitle(text = "SystemServer Hooks")
+        Card(
             modifier = Modifier
-                .width(3.dp)
-                .height(32.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .background(WeChatGreen)
-                .align(Alignment.CenterVertically)
-        )
-        Spacer(Modifier.width(10.dp))
-        Text(
-            text,
-            fontSize = 13.sp,
-            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.align(Alignment.CenterVertically)
-        )
-    }
-}
-
-@Composable
-fun SectionHeader(title: String) = Text(
-    title, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
-    color = MaterialTheme.colorScheme.onSurfaceVariant,
-    modifier = Modifier.padding(start = 8.dp, top = 16.dp, bottom = 6.dp)
-)
-
-@Composable
-fun HookCard(title: String, subtitle: String, key: String, hooks: MutableMap<String, Boolean>) {
-    Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp)
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
-                Text(title, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-                Text(subtitle, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Switch(
-                checked = hooks[key] ?: true,
-                onCheckedChange = { hooks[key] = it; HookConfig.setHookEnabled(key, it) },
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = WeChatGreen,
-                    checkedTrackColor = WeChatGreen.copy(alpha = 0.4f),
-                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+            systemServerHooks.forEach { (t, s, k) ->
+                SwitchPreference(
+                    checked = hooks[k] ?: true,
+                    onCheckedChange = { hooks[k] = it; HookConfig.setHookEnabled(k, it) },
+                    title = t,
+                    summary = s,
                 )
+            }
+            OverlaySpinnerPreference(
+                title = "控制后台管理实现",
+                summary = when (ramPolicy.intValue) {
+                    0 -> "不干预系统原有策略"
+                    1 -> "禁止系统杀后台进程"
+                    2 -> "杀后台改为冻结，返回时自动恢复"
+                    else -> ""
+                },
+                items = listOf(
+                    DropdownItem(text = "默认后台管控", summary = "不干预系统原有策略"),
+                    DropdownItem(text = "禁用后台管控", summary = "禁止系统杀后台进程"),
+                    DropdownItem(text = "墓碑模式", summary = "杀后台改为冻结，返回时自动恢复"),
+                ),
+                selectedIndex = ramPolicy.intValue,
+                onSelectedIndexChange = {
+                    ramPolicy.intValue = it
+                    HookConfig.setRamPolicy(it)
+                },
             )
+        }
+
+        SmallTitle(text = "Launcher Hooks")
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp)
+        ) {
+            launcherHooks.forEach { (t, s, k) ->
+                SwitchPreference(
+                    checked = hooks[k] ?: true,
+                    onCheckedChange = { hooks[k] = it; HookConfig.setHookEnabled(k, it) },
+                    title = t,
+                    summary = s,
+                )
+            }
         }
     }
 }

@@ -23,6 +23,13 @@ object HookConfig {
     const val KEY_MODULE_SWITCH = "hook_module_switch"
     const val KEY_BEHAVIOR_UPLOAD = "hook_behavior_upload"
 
+    // ======== RAM/后台管理策略 ========
+    const val KEY_RAM_POLICY = "hook_ram_policy"
+    // 0=默认不hook, 1=禁用杀后台, 2=墓碑模式(冻结)
+
+    fun getRamPolicy(): Int = prefs?.getInt(KEY_RAM_POLICY, 0) ?: 0
+    fun setRamPolicy(value: Int) { prefs?.edit()?.putInt(KEY_RAM_POLICY, value)?.apply() }
+
     // ======== Launcher Hooks ========
     const val KEY_CLASS_MODE = "hook_class_mode"
     const val KEY_SLEEP_MODE = "hook_sleep_mode"
@@ -91,5 +98,16 @@ object HookConfig {
     /** UI侧: 读取开关状态 */
     fun isHookEnabledUI(key: String): Boolean {
         return prefs?.getBoolean(key, ALL_KEYS[key] ?: true) ?: true
+    }
+
+    /** Xposed侧: 读取 RAM 策略 */
+    fun getRamPolicyXposed(): Int {
+        if (xPrefs != null) {
+            try {
+                xPrefs!!.reload()
+                return xPrefs!!.getInt(KEY_RAM_POLICY, 0)
+            } catch (_: Throwable) {}
+        }
+        return 0
     }
 }

@@ -2,6 +2,7 @@ package com.xtc.freedom
 
 import android.util.Log
 import com.xtc.freedom.hooks.LauncherHooks
+import com.xtc.freedom.hooks.SettingHooks
 import com.xtc.freedom.hooks.SystemServerHooks
 import com.xtc.freedom.pref.HookConfig
 import de.robv.android.xposed.IXposedHookLoadPackage
@@ -18,7 +19,7 @@ class XtcFreedomModule : IXposedHookLoadPackage {
 
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         // 所有进程都打日志，确认模块被加载
-        if (lpparam.packageName in listOf(PROCESS_SYSTEM_SERVER, PROCESS_LAUNCHER)) {
+        if (lpparam.packageName in listOf(PROCESS_SYSTEM_SERVER, PROCESS_LAUNCHER, PROCESS_SETTING)) {
             Log.e(TAG, "handleLoadPackage: ${lpparam.packageName}")
         }
 
@@ -42,6 +43,14 @@ class XtcFreedomModule : IXposedHookLoadPackage {
                     Log.e(TAG, "LauncherHooks failed: ${e.message}")
                 }
             }
+            PROCESS_SETTING -> {
+                Log.i(TAG, "XTC Setting detected, applying hooks...")
+                try {
+                    SettingHooks.apply(lpparam.classLoader)
+                } catch (e: Throwable) {
+                    Log.e(TAG, "SettingHooks failed: ${e.message}")
+                }
+            }
         }
     }
 
@@ -49,5 +58,6 @@ class XtcFreedomModule : IXposedHookLoadPackage {
         private const val TAG = "XtcFreedom"
         private const val PROCESS_SYSTEM_SERVER = "android"
         private const val PROCESS_LAUNCHER = "com.xtc.i3launcher"
+        private const val PROCESS_SETTING = "com.xtc.setting"
     }
 }

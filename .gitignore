@@ -7,3 +7,13 @@ local.properties
 .idea/
 *.iml
 .DS_Store
+*.log
+*.key
+*.p12
+*.pfx
+secrets/
+releases/
+*.apk.*
+Thumbs.db
+via_adj900.js
+app-release-aligned.apk
